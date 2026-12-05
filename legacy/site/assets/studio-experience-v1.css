@@ -1,0 +1,23 @@
+/* Ringkasan dapat dibuka dengan keyboard dan tetap berfungsi tanpa animasi. */
+.sm-stats-panel { container: studio-summary / inline-size; max-width: 600px; margin-top: 1.25rem; border-top: 1px solid #46516b; }
+.sm-stats-panel > summary { display:flex; align-items:center; gap:.6rem; padding:.7rem 0; color:#eee7ff; font-weight:700; font-size:.85rem; cursor:pointer; list-style:none; }
+.sm-stats-panel > summary::-webkit-details-marker { display:none; }
+.sm-stats-panel > summary::before { content:'▸'; color:#b799ff; display:inline-block; }
+.sm-stats-panel[open] > summary::before { rotate:90deg; }
+.sm-stats-panel > summary:focus-visible { outline:2px solid #b799ff; outline-offset:3px; }
+.sm-stats-panel::details-content { interpolate-size:allow-keywords; overflow:clip; contain:layout; }
+.sm-stats-panel:not([open])::details-content { block-size:0; }
+.sm-stats-panel .sm-stats { width:100%; margin-top:0; grid-template-columns:repeat(2,minmax(0,1fr)); }
+@container studio-summary (min-width: 32rem) { .sm-stats-panel .sm-stats { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+/* Garis aktif tetap tampak pada browser lama dan mode warna kontras tinggi. */
+.segmented > button.selected { border-bottom:2px solid currentColor; }
+@supports (position-anchor: --studio-active) and (anchor-scope: --studio-active) and (left: anchor(left)) {
+  .segmented { position:relative; anchor-scope:--studio-active; }
+  .segmented > button.selected { anchor-name:--studio-active; }
+  .segmented:has(> button.selected)::after { content:''; position:absolute; position-anchor:--studio-active; left:anchor(left); right:anchor(right); bottom:0; border-bottom:3px solid #d1b4ff; pointer-events:none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sm-stats-panel > summary::before { transition:rotate .2s ease; }
+  .sm-stats-panel::details-content { transition:block-size .25s ease, content-visibility .25s allow-discrete; }
+  @supports (position-anchor: --studio-active) and (anchor-scope: --studio-active) { .segmented::after { transition:left .24s ease,right .24s ease; } }
+}

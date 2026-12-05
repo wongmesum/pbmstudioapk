@@ -65,3 +65,11 @@ Thumbs.db
 
 # Webdev artifacts (checkpoint zips, migrations, etc.)
 .webdev/
+
+# Large public snapshot assets are kept in durable storage and in the source ZIP.
+/legacy/site/assets/ort-wasm-simd-threaded-4byDm7i3.wasm
+/legacy/site/assets/ort-wasm-simd-threaded.asyncify-CxOG5pUO.wasm
+/legacy/site/__l5e/assets-v1/011fbc44-4982-4136-b03e-1a63dc5ee258/fastconformer_full_mixed.onnx
+/legacy/site/__l5e/assets-v1/50f90c07-c50e-4ea6-9874-5f1d837c918f/ort-wasm-simd-threaded.wasm
+/legacy/site/__l5e/assets-v1/6c9c5238-2288-4049-9f29-8a356f87171e/ffmpeg-core.wasm
+/legacy/site/ffmpeg/core/ffmpeg-core.wasm

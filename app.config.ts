@@ -32,7 +32,7 @@ const env = {
   appSlug: "bangalimin",
   // S3 URL of the app logo - set this to the URL returned by generate_image when creating custom logo
   // Leave empty to use the default icon from assets/images/icon.png
-  logoUrl: "",
+  logoUrl: "https://files.manuscdn.com/user_upload_by_module/session_file/310519664122824325/oAEnZoxYaQvWpnnw.png",
   scheme: schemeFromBundleId,
   iosBundleId: bundleId,
   androidPackage: bundleId,
@@ -77,14 +77,15 @@ const config: ExpoConfig = {
   },
   android: {
     adaptiveIcon: {
-      backgroundColor: "#E6F4FE",
+      backgroundColor: "#070719",
       foregroundImage: "./assets/images/android-icon-foreground.png",
       backgroundImage: "./assets/images/android-icon-background.png",
       monochromeImage: "./assets/images/android-icon-monochrome.png",
     },
     predictiveBackGestureEnabled: false,
     package: env.androidPackage,
-    permissions: ["POST_NOTIFICATIONS"],
+    permissions: ["INTERNET", "RECORD_AUDIO", "MODIFY_AUDIO_SETTINGS"],
+    blockedPermissions: ["android.permission.CAMERA"],
     intentFilters: [
       {
         action: "VIEW",
@@ -107,10 +108,13 @@ const config: ExpoConfig = {
   plugins: [
     "expo-asset",
     "expo-router",
+    "expo-image",
+    "expo-file-system",
+    "expo-sharing",
     [
       "expo-audio",
       {
-        microphonePermission: "Allow $(PRODUCT_NAME) to access your microphone.",
+        microphonePermission: "Izinkan Studio Bangalimin memakai mikrofon saat Anda menggunakan fitur rekam.",
       },
     ],
     [
@@ -126,9 +130,9 @@ const config: ExpoConfig = {
         image: "./assets/images/splash-icon.png",
         imageWidth: 200,
         resizeMode: "contain",
-        backgroundColor: "#ffffff",
+        backgroundColor: "#070719",
         dark: {
-          backgroundColor: "#000000",
+          backgroundColor: "#070719",
         },
       },
     ],

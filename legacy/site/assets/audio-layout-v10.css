@@ -1,0 +1,27 @@
+/* Alat terhubung ke aksi editor yang sama dengan toolbar. */
+.sb-audio-tools{display:flex;flex-direction:column;gap:5px;padding:8px;background:#10162b;border:1px solid #343a58;border-radius:7px;min-width:0}
+.sb-audio-tools button{display:grid;place-items:center;min-height:62px;width:100%;border:0;border-radius:6px;background:transparent;color:#dce1f1;cursor:pointer}
+.sb-audio-tools button span{display:flex;align-items:center;flex-direction:column;gap:2px;font-size:22px;line-height:1}
+.sb-audio-tools button small{font-size:10px;font-weight:600}
+.sb-audio-tools button:hover,.sb-audio-tools button.is-active{background:#48277f;color:white}
+.audio-mixer .audio-main-column{display:flex;flex-direction:column;gap:8px!important}
+.audio-mixer .audio-preview{order:0;height:208px!important;min-height:165px;flex:none!important}
+.audio-mixer .audio-arrange{order:2;flex:none!important;height:310px!important;min-height:250px!important}
+.audio-mixer .audio-status-bar{order:1}
+.audio-mixer .audio-console{order:3}
+.audio-mixer .audio-toolbar{background:#0d1429!important;border:0!important;border-bottom:1px solid #343a58!important;border-radius:0!important;padding:5px 0 10px!important}
+.audio-mixer .audio-track-head{background:#12192e!important}
+.audio-mixer .audio-rack{background:#10162b!important}
+.audio-mixer .audio-preview :is(div,section)[class*="bg-[#141619]"],.audio-mixer .audio-arrange :is(div,section)[class*="bg-[#1b1d21]"]{background:#0a1224!important}
+@media(min-width:900px){.audio-mixer .audio-layout{grid-template-columns:74px minmax(0,1fr) 280px!important}.audio-mixer .sb-audio-tools{grid-column:1;grid-row:1}.audio-mixer .audio-main-column{grid-column:2;grid-row:1}.audio-mixer .audio-rack{grid-column:3;grid-row:1}}
+@media(max-width:899px){.audio-mixer .audio-layout{display:flex!important;flex-direction:column;overflow:auto}.audio-mixer .sb-audio-tools{flex-direction:row;overflow:auto;flex:none;padding:4px}.audio-mixer .sb-audio-tools button{min-width:56px;min-height:46px}.audio-mixer .sb-audio-tools button span{font-size:18px}.audio-mixer .audio-preview{height:180px!important}.audio-mixer .audio-arrange{height:310px!important}}
+.audio-mixer .audio-toolbar>*,.audio-mixer .audio-status-bar>*{flex-shrink:0}
+.audio-mixer .audio-status-bar{overflow-x:auto!important;white-space:nowrap}
+@media(min-width:900px){.audio-mixer .audio-toolbar{flex-wrap:wrap!important;overflow:visible!important}.audio-mixer .audio-toolbar>div:nth-child(5){margin-left:0!important}}
+.sb-audio-media{background:#10162b;border:1px solid #343a58;border-radius:7px;padding:12px;overflow:auto;min-width:0}
+.sb-audio-media h2{font-size:14px;font-weight:700;margin:0 0 12px;color:#f6f4ff}
+.sb-audio-upload{width:100%;background:#8142e6;color:white;border:0;border-radius:6px;padding:9px 4px;font-size:11px;font-weight:700;cursor:pointer}
+.sb-audio-media-list{margin-top:10px}.sb-audio-media-list>button{display:flex;gap:8px;align-items:center;width:100%;padding:9px 3px;text-align:left;border:0;border-bottom:1px solid #303751;color:#e9ebf8;background:transparent;cursor:pointer}.sb-audio-media-list>button.is-selected{background:#30214f}.sb-audio-media-list>button>span:first-child{color:#b588ff;font-size:20px}.sb-audio-media-name{display:flex;flex-direction:column;min-width:0;gap:3px}.sb-audio-media-name strong{font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sb-audio-media-name small,.sb-audio-media-list p{font-size:10px;color:#aeb9d0}
+@media(min-width:1100px){.audio-mixer .audio-layout{grid-template-columns:62px 152px minmax(0,1fr) 260px!important}.audio-mixer .sb-audio-media{grid-column:2;grid-row:1}.audio-mixer .audio-main-column{grid-column:3;grid-row:1}.audio-mixer .audio-rack{grid-column:4;grid-row:1}}
+@media(min-width:900px) and (max-width:1099px){.audio-mixer .audio-layout{grid-template-columns:64px minmax(0,1fr) 240px!important}.audio-mixer .sb-audio-media{grid-column:2;grid-row:2;max-height:150px}.audio-mixer .audio-main-column{grid-column:2;grid-row:1}.audio-mixer .audio-rack{grid-column:3;grid-row:1}}
+@media(max-width:899px){.sb-audio-media{flex:none;max-height:180px}.sb-audio-media-list{display:flex;overflow:auto}.sb-audio-media-list>button{min-width:140px}}

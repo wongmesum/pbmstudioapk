@@ -1,0 +1,77 @@
+/* Shared Studio palette; semantic warning, status and media colors remain distinct. */
+:root,.dark,.murotal-root,.albumgen-root,.smartyt-root,.songmaker-shell{
+ --background:#0b1023;--foreground:#f8f7ff;--card:#121a31;--card-foreground:#f8f7ff;
+ --popover:#151d35;--popover-foreground:#f8f7ff;--primary:#8c4df6;--primary-foreground:#fff;
+ --secondary:#202942;--secondary-foreground:#f8f7ff;--muted:#1a233b;--muted-foreground:#b3bfd2;
+ --accent:#51dbe4;--accent-foreground:#0b1023;--border:#34415c;--input:#202a43;--ring:#a87bff;
+ --panel:#121a31;--glow:#9d70ff;--sidebar:#0d1428;--sidebar-primary:#8c4df6;
+ --sidebar-primary-foreground:#fff;--sidebar-accent:#252044;--sidebar-border:#34415c;
+ --sidebar-ring:#a87bff;--primary-glow:#a87bff;--surface:#121a31;--surface-2:#202942;
+ --scrollbar-thumb:#51407c;--scrollbar-thumb-strong:#7255ad;--scrollbar-thumb-hover:#9d70ff;
+}
+::-webkit-scrollbar-thumb{background-color:#51407c!important}
+.main-app-header,.sb-header{background:#0c1124!important;border-color:#313b55!important}
+.main-app-header .logo-text,.sb-brand b{color:#c8a8ff!important}
+.main-app-header .main-nav-scroll a:hover{color:#bfa3ff!important}
+.sb-home{background:#0b1023;color:#f8f7ff}
+.sb-brand-mark{border-color:#a878ff;color:#ba97ff}
+.sb-nav-active{background:#271b4b;color:#fff}
+.sb-nav-link:hover,.sb-more summary:hover{background:#20243d}
+.sb-nav-icon,.sb-feature svg{color:#ac86ff}
+.sb-menu{background:#151d35;border-color:#3c4863}
+.sb-status{background:#142c2c;border-color:#31615b;color:#c8fff1}
+.sb-hero{min-height:345px}
+.sb-hero-art{background:linear-gradient(90deg,#0b1023 0%,transparent 38%),url('/bangalimin/assets/hero-bangalimin-optimized-v1.jpg') center right/cover no-repeat}
+.sb-hero h1 span{color:#f8f7ff}
+.sb-hero p,.sb-card-copy small{color:#c6cfe0}
+.sb-primary{background:#8c4df6;color:#fff;border:0;cursor:pointer;box-shadow:none}
+.sb-primary:hover{background:#a171ff;color:#fff}
+.sb-section h2:before{background:#a777ff}
+.sb-cards{gap:0;border-top:1px solid #34415c;border-bottom:1px solid #34415c}
+.sb-card,.sb-music,.sb-video,.sb-audio,.sb-voice{background:transparent;border:0;border-right:1px solid #34415c;border-radius:0;min-height:105px}
+.sb-card:last-child{border-right:0}.sb-card:hover{background:#171c34;transform:none}
+.sb-card-icon{background:transparent;color:#ae83ff;width:42px;height:42px}
+.sb-more-grid{gap:0;border-top:1px solid #34415c}
+.sb-feature{background:transparent;border:0;border-bottom:1px solid #34415c;border-radius:0}
+.sb-feature:hover{background:#171c34;border-color:#53617b}
+.sb-access{background:transparent;border:0;border-top:1px solid #34415c;border-radius:0;padding:20px 0}
+.sb-access strong{color:#f8f7ff}.sb-access p,.sb-project-note{color:#b3bfd2}
+.sb-secondary{background:#202942!important;border-color:#46516b!important;color:#f8f7ff!important}
+.sb-footer{color:#a4b0c7}
+.songmaker-shell .sm-rail{background:linear-gradient(170deg,#17132d,#0b1023 65%)}
+.songmaker-shell .sm-rail .brand-mark,.songmaker-shell .rail-key-icon,.songmaker-shell .sm-shortcut-ico,.songmaker-shell .tone-b .sm-shortcut-ico,.songmaker-shell .tone-c .sm-shortcut-ico,.songmaker-shell .tone-d .sm-shortcut-ico{background:linear-gradient(140deg,#7b40df,#5546bd);color:#fff;box-shadow:none}
+.songmaker-shell .sm-rail .brand-name,.songmaker-shell .sm-hero-inner h1 em{background-image:linear-gradient(95deg,#d9c6ff,#9e78ff)}
+.songmaker-shell .sm-rail button.rail-item.rail-item-active,.songmaker-shell .rail-item-active{background:#3d2867!important;background-image:none!important;color:#fff!important;box-shadow:none!important}
+.songmaker-shell .rail-item:hover{background:#26223e!important}
+.songmaker-shell .rail-cta,.songmaker-shell .sm-btn-primary{background:#8c4df6;color:#fff;box-shadow:none}
+.songmaker-shell .sm-link,.songmaker-shell .sm-chip svg,.songmaker-shell .sm-stat svg{color:#bd9cff}
+.songmaker-shell .sm-eq i{background:linear-gradient(#a27aff,#a27aff0d)}
+.songmaker-shell .sm-cta{background:#181b36}
+.songmaker-shell .rail-tutorial-body,.audio-tutorial-btn,.ai-bangalimin-sunshine{background:#7442d6!important;border-color:#9767ec!important;color:#fff!important;box-shadow:none!important}
+.songmaker-shell .rail-tutorial-new{background:#523784;color:#fff}
+.suno-shell{--suno-glow:oklch(70% .17 300/.4);--suno-blue:linear-gradient(120deg,#8c4df6,#49dbe5)}
+.audit-root{--audit-grad:linear-gradient(100deg,#c5a9ff,#8c4df6)}
+.audio-mixer{background:#0b1023!important;color:#e7eafa!important}
+.audio-mixer .audio-toolbar{background:#151c31!important;border-color:#34415c!important}
+.audio-mixer .audio-rack-tabs{background:#151c31!important;border-color:#34415c!important}
+.audio-mixer .audio-toolbar button[class*='#f5c518'],.audio-mixer .audio-toolbar button[class*='#2f7fe0']{background:#7442d6!important;border-color:#9b6df0!important;color:#fff!important}
+.audio-mixer .audio-toolbar button[class*='#4b4f57']{background:#252b42!important;border-color:#46516b!important;color:#fff!important}
+.audio-mixer .audio-rack-tabs button[class*='bg-[#2f7fe0]']{background:#57358f!important;color:#fff!important}
+.audio-mixer input[type=range]{accent-color:#a478ff}.audio-mixer svg[class*='#4d9bff']{color:#8fe8ed!important}
+.ai-bangalimin-shell section[aria-label='Sorotan AI'] img,.ai-bangalimin-shell section[aria-label='Jelajahi kemampuan AI'] img,.albumgen-root img{filter:none}
+.ai-bangalimin-shell [aria-label^='Ke banner'][aria-current='true']{background:#a377ff!important}
+.sb-audio-landing{height:100%;overflow:auto;background:#0b1023;color:#f8f7ff}
+.sb-audio-landing-inner{max-width:1440px;margin:auto;padding:0 clamp(20px,4vw,56px) 48px}
+.sb-audio-hero{min-height:340px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:linear-gradient(90deg,#0b1023 0%,#0b1023dd 39%,transparent 85%),url('/bangalimin/assets/hero-bangalimin-optimized-v1.jpg') center right/cover no-repeat}
+.sb-kicker{color:#bd96ff;font-size:12px;font-weight:800;letter-spacing:.13em}
+.sb-audio-hero h1{font-size:clamp(30px,4vw,56px);line-height:1.1;letter-spacing:-.035em;margin:12px 0;color:#fff}
+.sb-audio-hero p{max-width:560px;color:#c6cfe0;margin:0 0 22px;font-size:16px;line-height:1.5}
+.sb-audio-hero-actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap}.sb-audio-hero-actions a{color:#e2dcf6;text-decoration:underline}
+.sb-audio-feature-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid #34415c}
+.sb-audio-feature-row>div{padding:22px 20px;border-right:1px solid #34415c}.sb-audio-feature-row>div:first-child{padding-left:0}.sb-audio-feature-row>div:last-child{border-right:0}
+.sb-audio-feature-row strong{font-size:15px}.sb-audio-feature-row p{font-size:13px;color:#b3bfd2;line-height:1.5;margin:6px 0 0}
+.sb-audio-projects{padding-top:26px}.sb-audio-project-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.sb-audio-project-head h2{font-size:22px;font-weight:750;margin:0}
+.sb-audio-projects ul{list-style:none;padding:0;margin:16px 0}.sb-audio-projects li{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #34415c;padding:14px 0;gap:12px}.sb-audio-projects li span{display:flex;flex-direction:column;gap:3px}.sb-audio-projects li small,.sb-audio-empty{color:#b3bfd2}.sb-audio-projects li button{color:#c8a8ff;background:none;border:0;cursor:pointer}
+@media(max-width:700px){.sb-hero{min-height:0}.sb-hero-art{background:linear-gradient(0deg,#0b1023,transparent 28%),url('/bangalimin/assets/hero-bangalimin-optimized-v1.jpg') center/cover no-repeat}.sb-card,.sb-music,.sb-video,.sb-audio,.sb-voice{min-height:105px;border-bottom:1px solid #34415c}.sb-card:nth-child(2n){border-right:0}.sb-audio-hero{min-height:310px;background-position:65% center}.sb-audio-feature-row{grid-template-columns:repeat(2,minmax(0,1fr))}.sb-audio-feature-row>div{padding:16px 12px;border-bottom:1px solid #34415c}.sb-audio-feature-row>div:nth-child(2n){border-right:0}.sb-audio-feature-row>div:first-child{padding-left:12px}.sb-audio-project-head{align-items:flex-start}}
+button[style*="background-color: rgb(255, 212, 0)"]{background-color:#8350e9!important;color:#fff!important}
+@layer components{.songmaker-shell .sm-rail button.rail-item.rail-item-active{background-image:none!important;background-color:#513583!important;color:#fff!important;box-shadow:none!important}}

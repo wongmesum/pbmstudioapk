@@ -1,0 +1,25 @@
+/* Perbaikan tata letak yang mempertahankan fungsi semua alat. */
+@media (max-width: 700px) {
+  .h-dvh > div[class*="grid-cols-"][class*="border-b"] { display: flex!important; flex-wrap: wrap; align-items: center; }
+  .h-dvh > div[class*="grid-cols-"][class*="border-b"] > div:first-child {
+    flex: 1 1 100%; flex-wrap: wrap; overflow: visible; column-gap: .5rem; row-gap: .15rem;
+  }
+  .h-dvh > div[class*="grid-cols-"][class*="border-b"] > div:first-child > span {
+    white-space: normal; overflow: visible; text-overflow: clip;
+  }
+  .video-maker-tools { overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: thin; }
+  .video-maker-tools > button { flex: 0 0 70px; min-width: 70px; min-height: 48px; }
+  .video-maker-tools > button > span { max-width: 100%; white-space: normal; overflow: visible; line-height: 1.1; text-align: center; }
+}
+@media (min-width: 900px) {
+  .audio-mixer .audio-toolbar > button:nth-last-child(-n+2) { order: -1; white-space: nowrap; }
+}
+
+@media (min-width: 900px) {
+  .audio-mixer .audio-toolbar { gap: 4px!important; }
+  .audio-mixer .audio-toolbar input[aria-label="Kecepatan audio"] { width: 56px; }
+}
+@media (max-width: 700px) {
+  .murotal-header .murotal-brand-title { font-size: clamp(1rem, 1rem + 1vw, 1.2rem)!important; }
+}
+.vo-gen-tutorial { background: #7442d6!important; border-color: #9767ec!important; color: #fff!important; }

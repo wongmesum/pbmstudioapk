@@ -1,0 +1,20 @@
+/* Penyesuaian editor audio pada layar sentuh. */
+@media(max-width:700px){
+ .audio-mixer .audio-toolbar{gap:6px!important;padding:6px!important;align-items:center;scrollbar-width:thin}
+ .audio-mixer .audio-toolbar>button{order:-1;min-height:40px!important;padding:8px 12px!important;font-size:11px!important;white-space:nowrap}
+ .audio-mixer .audio-toolbar>div{min-height:40px;flex-shrink:0}
+ .audio-mixer .sb-audio-tools{gap:3px;scrollbar-width:thin}
+ .audio-mixer .sb-audio-tools button{min-width:56px;min-height:48px}
+ .audio-mixer .sb-audio-tools button small{font-size:11px}
+ .audio-mixer .sb-audio-media{max-height:115px;padding:9px 12px}
+ .audio-mixer .sb-audio-media h2{font-size:14px;margin-bottom:4px}
+ .audio-mixer .sb-audio-media-list{margin-top:0}
+ .audio-mixer .sb-audio-media-list>button{padding:7px 4px}
+ .audio-mixer .sb-audio-media-name strong,.audio-mixer .sb-audio-media-name small{font-size:11px}
+ .audio-mixer .audio-preview{height:290px!important;min-height:290px!important;overflow:auto!important}
+ .audio-mixer .audio-preview>div:nth-child(2){grid-template-columns:minmax(0,1fr)!important;height:auto!important;grid-auto-rows:125px!important;gap:5px!important}
+ .audio-mixer .audio-preview button{min-height:36px;padding-inline:8px}
+ .audio-mixer .audio-arrange{height:340px!important}
+ .audio-mixer .audio-status-bar button{min-width:32px;min-height:36px}
+ .audio-mixer .audio-rack-tabs button{min-height:40px}
+}

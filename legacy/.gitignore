@@ -1,0 +1,18 @@
+# Credentials and customer data stay on the server or in local configuration.
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.sqlite
+*.sqlite-*
+*.db
+data/
+backups/
+tmp/
+node_modules/
+*.log
+.DS_Store
+/site/assets/*-before-*
+/site/assets/*.before-*
+/site/assets/*.backup-*
