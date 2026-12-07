@@ -76,9 +76,20 @@ fi
 (cd "$WORK" && CI=1 npx expo prebuild --platform android --no-install --skip-dependency-update react,react-native)
 rm "$WORK/node_modules"
 
-for file in package.json pnpm-lock.yaml app.config.ts lib/studio-bridge.ts components/studio/studio-shell.tsx legacy/backend/server.mjs legacy/backend/song-download-proxy.mjs; do
+for file in pnpm-lock.yaml app.config.ts lib/studio-bridge.ts components/studio/studio-shell.tsx legacy/backend/server.mjs legacy/backend/song-download-proxy.mjs; do
   cmp -s "$ROOT/$file" "$WORK/$file" || { echo "Provenance mismatch: $file" >&2; exit 1; }
 done
+python3 - "$ROOT/package.json" "$WORK/package.json" <<'PY'
+import json, sys
+root = json.loads(open(sys.argv[1]).read())
+staged = json.loads(open(sys.argv[2]).read())
+# Expo prebuild changes these two starter scripts from expo start to expo run.
+for package in (root, staged):
+    package.get('scripts', {}).pop('android', None)
+    package.get('scripts', {}).pop('ios', None)
+if root != staged:
+    raise SystemExit('Provenance mismatch: package.json (outside Expo android/ios script normalization)')
+PY
 [[ -d "$WORK/android" ]] || { echo 'Expo prebuild did not create source/android' >&2; exit 1; }
 
 python3 - "$WORK" "$OUTPUT" "$CHECKPOINT" <<'PY'
