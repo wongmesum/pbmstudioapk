@@ -119,7 +119,7 @@ if manifest.is_file():
             raise SystemExit(f'Asset integrity failure: {entry["path"]}')
         assets.append({'path': entry['path'], 'bytes': path.stat().st_size, 'sha256': actual})
 report = {
-    'checkpoint': checkpoint,
+    'checkpoint': str(checkpoint),
     'package_identity': 'space.manus.bangalimin.t115241805590890',
     'source_root': str(work),
     'generated_android_directory': 'android/',
