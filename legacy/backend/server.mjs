@@ -1,4 +1,5 @@
 import {createSongProxy,boundedBody,ProxyError} from './secure-song-proxy.mjs';
+import {createSongDownloadProxy} from './song-download-proxy.mjs';
 import {Readable} from 'node:stream';
 import {createGpuSystem} from './gpu-beta/gpu-system.mjs';
 import {createGpuPolicyStore} from './gpu-policy-store.mjs';
@@ -599,33 +600,6 @@ async function quranRoute(req, res, url) {
     upstream.on('error', () => { if (!res.headersSent) fail(res, 502, 'Sumber Al-Quran tidak dapat dihubungi.'); else res.destroy(); resolve(); });
     res.on('close', () => { if (!res.writableFinished) upstream.destroy(); });
   });
-}
-
-async function downloadRoute(req, res, url) {
-  const raw = url.searchParams.get('url');
-  if (!raw) return fail(res, 400, 'url kosong');
-  let target;
-  try {
-    target = new URL(raw);
-  } catch {
-    return fail(res, 400, 'url tidak valid');
-  }
-  if (!/^https?:$/.test(target.protocol)) return fail(res, 400, 'hanya http(s)');
-  const name = (url.searchParams.get('name') || 'unduhan').replace(/[^\w. -]+/g, '_');
-  const inline = url.searchParams.get('inline') === '1';
-  const upstream = await fetch(target, { headers: { 'user-agent': UA, accept: '*/*' } });
-  if (!upstream.ok) return fail(res, upstream.status, `sumber menolak (${upstream.status})`);
-  const type = upstream.headers.get('content-type') || 'application/octet-stream';
-  const length = upstream.headers.get('content-length');
-  const headers = {
-    'content-type': type,
-    'content-disposition': `${inline ? 'inline' : 'attachment'}; filename="${name}"`,
-    'cache-control': 'no-store',
-  };
-  if (length) headers['content-length'] = length;
-  res.writeHead(200, headers);
-  for await (const chunk of upstream.body) res.write(chunk);
-  res.end();
 }
 
 // Resolve public Suno songs without accepting arbitrary upstream hosts.
@@ -1386,6 +1360,7 @@ try {
   void createGpuSystem({dataDir:DATA,connection,readJson,policyStore:gpuPolicyStore,resolveLicense:req=>{const acc=accessOf(req);if(!acc.ok||acc.status!=='license')return null;const row=licenseForSession(req,acc.body);return row?{id:row.id,active:true,tier:row.tier}:null}}).then(value=>{gpuSystem=value}).catch(()=>console.error('GPU beta initialization failed.'));
 } catch { console.error('Higgsfield account setup unavailable.'); }
 const tierHttp=createTierHttp({isAdmin:adminOk,getLicenses:()=>store.licenses,readJson,json,save:()=>{clearTimeout(saveTimer);fs.mkdirSync(DATA,{recursive:true});const tmp=STORE+'.tier-'+crypto.randomBytes(8).toString('hex');try{fs.writeFileSync(tmp,JSON.stringify(store,null,1),{mode:0o600,flag:'wx'});fs.renameSync(tmp,STORE)}finally{try{fs.unlinkSync(tmp)}catch{}}}});
+const secureSongDownload=createSongDownloadProxy();
 let secureSongProxy=null;
 try { secureSongProxy=createSongProxy({dataDir:DATA,principal:req=>{const access=req.access;if(!access?.ok)return null;const row=access.status==='license'?licenseForSession(req,access.body):trialFor(access.body);return row?.id?access.status+':'+row.id:null}}); }
 catch { console.error('Secure song proxy initialization failed; song proxy disabled.'); }
@@ -1427,7 +1402,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'POST' && route === '/api/public/song-upload') return await gate((req, res) => uploadSongAudio(req, res, url))(req, res);
     if ((req.method === 'GET' || req.method === 'HEAD') && route === '/api/public/song-file') return await getSongAudio(req, res, url);
     if (route === '/api/public/quran') return await quranRoute(req, res, url);
-    if (route === '/api/public/song-download') return await downloadRoute(req, res, url);
+    if (route === '/api/public/song-download') return await gate((req, res) => secureSongDownload(req, res, url))(req, res);
     if (route === '/api/public/suno-media') return await sunoMediaRoute(req, res, url);
     if (route.startsWith('/api/v1/')) return await gate((req,res)=>safeKieV1(req,res,url))(req,res);
     if (req.method === 'POST' && route === '/api/song-proxy') return await gate((req,res)=>secureSongProxy?secureSongProxy(req,res):fail(res,503,'Proxy lagu belum tersedia.'))(req, res);

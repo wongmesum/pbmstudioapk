@@ -28,6 +28,8 @@ Ekspor melalui tautan `download`, blob, dan data URL dijembatani ke pemilih fold
 
 ZIP proyek memuat semua model/WASM asli. Karena batas Git pada aset besar, checkpoint menyimpan manifest `legacy/large-assets.json` dan URL penyimpanan tahan lama untuk enam jalur aset besar, bukan byte aset tersebut di Git. Server preview memakai file lokal atau mengambilnya melalui proxy streaming same-origin bila belum tersedia. Untuk memulihkan file setelah clone/reset Cloud, jalankan `python3 scripts/restore-large-assets.py`; skrip memeriksa ukuran/SHA-256 dan tidak menimpa file yang berbeda.
 
+Endpoint `song-download` tidak lagi mengambil URL arbitrary. Endpoint memerlukan akses trial/lisensi yang lolos gate server, `BPM_SONG_DOWNLOAD_HOSTS` berisi hostname HTTPS exact (dipisahkan koma), DNS hanya boleh mengarah ke IP publik, redirect ditolak, dan respons audio/video dibatasi timeout serta ukuran. Jika allowlist kosong, endpoint sengaja mengembalikan `503`. Konfigurasi CDN media produksi dan satu uji media yang sah masih harus dilakukan oleh operator; test mock lokal bukan bukti provider produksi.
+
 APK merupakan aplikasi studio **online**, bukan port backend Node.js atau worker GPU ke Android. Login/lisensi, provider AI, MCP audio, dan render GPU memerlukan server asli serta konfigurasi provider yang valid. Backend asli tidak dipublikasikan atau diaktifkan otomatis di Cloud. Fitur render/ASR lokal bergantung pada kemampuan WebView, WASM, dan RAM ponsel; ketersediaan halaman bukan jaminan setiap fitur desktop kompatibel dengan Android.
 
 ## Struktur dan pengembangan
@@ -35,6 +37,8 @@ APK merupakan aplikasi studio **online**, bukan port backend Node.js atau worker
 `app/` berisi navigasi Expo. `components/studio/` berisi shell native, panel server, dan preview web. `lib/studio-*` berisi validasi keamanan, bridge ekspor, serta penyimpanan Android. `server/studio-preview.ts` menyajikan snapshot tanpa mengubah server/OAuth starter. `assets/images/` memuat ikon yang berasal dari favicon asli.
 
 Pulihkan dependensi dengan versi pnpm yang tercatat di `package.json` dan lockfile (`pnpm install --frozen-lockfile`). Pemeriksaan: `pnpm check`, `pnpm test`, `pnpm lint`, `npx expo install --check`, dan `npx expo-doctor`. Layanan preview terkelola memakai Metro 8081 dan API 3000. Build APK rilis tetap melalui Dashboard Manus.
+
+Untuk meregenerasi paket Android dari checkpoint yang bersih, jalankan `scripts/regenerate-android-package.sh`. Skrip menolak working tree kotor, menyalin source utama, memulihkan dan memverifikasi aset besar, menjalankan Expo prebuild pada salinan, membandingkan file provenance penting, menulis manifest hash, dan membuat ZIP. Skrip tidak menjalankan Gradle/Dashboard dan tidak menghasilkan APK.
 
 Paket unduhan juga menyertakan folder `android/` yang digenerasikan melalui Expo prebuild pada salinan terpisah, tanpa mengubah proyek terkelola. Folder tersebut berisi sumber Gradle, manifest, dan activity Android; **bukan APK** dan belum dikompilasi dengan Gradle. Android SDK diperlukan jika mengembangkan sumber native secara mandiri. Kode terkelola di Dashboard tetap merupakan sumber utama untuk build Manus.
 
