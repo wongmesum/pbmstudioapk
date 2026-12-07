@@ -1186,7 +1186,7 @@ async function serverFn(req, res, name) {
     const token = crypto.randomBytes(24).toString('hex');
     store.sessions[token] = { user: CFG.adminUser, expires: now() + 7 * 86400000 };
     saveStore();
-    return fnReply(res, { ok: true }, { 'set-cookie': `bpm_admin=${token}; Path=/; HttpOnly; SameSite=Lax` });
+    return fnReply(res, { ok: true }, { 'set-cookie': `bpm_admin=${token}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=604800` });
   }
   if (name === 'logout') {
     delete store.sessions[adminToken(req)];
