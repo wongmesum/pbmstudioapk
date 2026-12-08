@@ -12,4 +12,5 @@
 - [x] Tambahkan milestone offline-first tahap 2: Media lokal dapat diimpor dari pemilih Android, disalin ke penyimpanan aplikasi, dicatat metadatanya, dibuka melalui aplikasi perangkat, dan dihapus tanpa VPS. File media tidak otomatis diunggah atau disinkronkan ke akun.
 - [x] Tambahkan fondasi offline-first tahap 3: outbox lokal menyimpan operasi draft/media berstatus pending dengan operationId idempoten dan hanya metadata media, tanpa mengirim ke endpoint yang belum tersedia. Status antrian ditampilkan kepada pengguna.
 - [x] Perkuat outbox lokal: operasi berulang untuk draft/media yang sama dikompaksi menjadi operasi pending terbaru; aturan draft/media, delete/restore, dan item tanpa ID diuji otomatis.
+- [x] Dokumentasikan usulan kontrak sinkronisasi offline-first, termasuk auth, idempotensi, konflik, tombstone, dan batas media; belum diaktifkan di server.
 - [ ] Rancang dan implementasikan endpoint sync terautentikasi, tabel server, migrasi, aturan konflik, dan pengiriman queue setelah kontrak backend disetujui; jangan menganggap outbox lokal sebagai sinkronisasi akun.
