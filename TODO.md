@@ -9,3 +9,4 @@
 - [ ] Hasilkan dan verifikasi APK bertanda tangan siap instal. Pada jalur Manus-managed, build APK adalah aksi pengguna di Dashboard; belum selesai tanpa hasil build aktual.
 - [ ] Verifikasi instalasi, izin mikrofon, pemilih/unggahan berkas, penyimpanan hasil, login/lisensi, serta fitur studio yang dibutuhkan pada ponsel Android. Tidak ada perangkat uji terhubung pada sesi ini.
 - [x] Sediakan milestone offline-first hybrid tahap 1: shell Android tetap dapat dibuka saat server tidak tersedia, status koneksi dibedakan, dan Ruang offline menyimpan draft teks lokal melalui AsyncStorage. Login, lisensi, AI, sinkronisasi, dan data akun tetap online-only sampai API sinkronisasi dan konflik dirancang.
+- [x] Tambahkan milestone offline-first tahap 2: Media lokal dapat diimpor dari pemilih Android, disalin ke penyimpanan aplikasi, dicatat metadatanya, dibuka melalui aplikasi perangkat, dan dihapus tanpa VPS. File media tidak otomatis diunggah atau disinkronkan ke akun.

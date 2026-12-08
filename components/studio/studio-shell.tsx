@@ -16,6 +16,7 @@ import { WebView, type WebViewMessageEvent } from "react-native-webview";
 import * as Crypto from "expo-crypto";
 import StudioSettings from "./studio-settings";
 import StudioOffline from "./studio-offline";
+import StudioMedia from "./studio-media";
 import { buildStudioDownloadBridge } from "@/lib/studio-bridge";
 import {
   DEFAULT_STUDIO_URL,
@@ -42,6 +43,7 @@ export default function StudioShell() {
   const [notice, setNotice] = useState("");
   const [settings, setSettings] = useState(false);
   const [offline, setOffline] = useState(false);
+  const [media, setMedia] = useState(false);
   const [online, setOnline] = useState<boolean | null>(null);
 
   const clearTimer = useCallback(() => {
@@ -249,6 +251,13 @@ export default function StudioShell() {
         >
           <Text style={styles.offlineButtonText}>Offline</Text>
         </Pressable>
+        <Pressable
+          accessibilityLabel="Buka media lokal"
+          onPress={() => setMedia(true)}
+          style={styles.mediaButton}
+        >
+          <Text style={styles.mediaButtonText}>Media</Text>
+        </Pressable>
       </View>
       <View style={styles.content}>
         {ready && !error && (
@@ -357,6 +366,9 @@ export default function StudioShell() {
             <Pressable onPress={() => setOffline(true)} style={styles.offlineAction}>
               <Text style={styles.buttonText}>Buka ruang offline</Text>
             </Pressable>
+            <Pressable onPress={() => setMedia(true)} style={styles.mediaAction}>
+              <Text style={styles.buttonText}>Buka media lokal</Text>
+            </Pressable>
           </View>
         )}
       </View>
@@ -405,6 +417,7 @@ export default function StudioShell() {
         />
       )}
       <StudioOffline visible={offline} onClose={() => setOffline(false)} />
+      <StudioMedia visible={media} onClose={() => setMedia(false)} />
     </SafeAreaView>
   );
 }
@@ -442,6 +455,13 @@ const styles = StyleSheet.create({
     backgroundColor: "#143b45",
   },
   offlineButtonText: { color: "#9deaff", fontWeight: "700", fontSize: 12 },
+  mediaButton: {
+    paddingVertical: 10,
+    paddingHorizontal: 12,
+    borderRadius: 9,
+    backgroundColor: "#3c2d18",
+  },
+  mediaButtonText: { color: "#ffd28a", fontWeight: "700", fontSize: 12 },
   content: { flex: 1 },
   webview: { flex: 1, backgroundColor: "#070719" },
   loading: {
@@ -487,6 +507,13 @@ const styles = StyleSheet.create({
   offlineAction: {
     marginTop: 4,
     backgroundColor: "#143b45",
+    paddingHorizontal: 24,
+    paddingVertical: 14,
+    borderRadius: 12,
+  },
+  mediaAction: {
+    marginTop: 4,
+    backgroundColor: "#3c2d18",
     paddingHorizontal: 24,
     paddingVertical: 14,
     borderRadius: 12,
