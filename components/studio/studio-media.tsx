@@ -12,6 +12,7 @@ import {
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as DocumentPicker from "expo-document-picker";
 import * as FileSystem from "expo-file-system/legacy";
+import { countOfflineQueue, enqueueOfflineOperation } from "@/lib/offline-sync";
 
 const MEDIA_KEY = "studio.bangalimin.offline-media.v1";
 const MEDIA_DIR = `${FileSystem.documentDirectory ?? ""}offline-media/`;
@@ -77,6 +78,7 @@ function formatSize(bytes?: number): string {
 export default function StudioMedia({ visible, onClose }: Props) {
   const [media, setMedia] = useState<LocalMedia[]>([]);
   const [message, setMessage] = useState("");
+  const [pendingSync, setPendingSync] = useState(0);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -89,6 +91,9 @@ export default function StudioMedia({ visible, onClose }: Props) {
       .catch(() => {
         if (mounted) setMessage("Pustaka media lokal belum dapat dibaca.");
       });
+    countOfflineQueue().then((count) => {
+      if (mounted) setPendingSync(count);
+    });
     return () => {
       mounted = false;
     };
@@ -131,6 +136,14 @@ export default function StudioMedia({ visible, onClose }: Props) {
         importedAt: new Date().toISOString(),
       };
       await persist([item, ...media].slice(0, MAX_MEDIA_ITEMS));
+      await enqueueOfflineOperation("media.register", {
+        mediaId: id,
+        name: item.name,
+        mimeType: item.mimeType,
+        size: item.size,
+        importedAt: item.importedAt,
+      });
+      setPendingSync((count) => count + 1);
       setMessage("Media disalin ke penyimpanan aplikasi dan siap digunakan offline.");
     } catch {
       setMessage("Media tidak dapat diimpor. Periksa izin dan ruang penyimpanan perangkat.");
@@ -143,6 +156,8 @@ export default function StudioMedia({ visible, onClose }: Props) {
     try {
       await FileSystem.deleteAsync(item.uri, { idempotent: true });
       await persist(media.filter((entry) => entry.id !== item.id));
+      await enqueueOfflineOperation("media.delete", { mediaId: item.id });
+      setPendingSync((count) => count + 1);
       setMessage("Media dihapus dari perangkat.");
     } catch {
       setMessage("Media belum dapat dihapus. Coba lagi.");
@@ -171,6 +186,9 @@ export default function StudioMedia({ visible, onClose }: Props) {
           </View>
           <Text style={styles.body}>
             Impor audio, video, atau gambar ke penyimpanan aplikasi. File ini tetap di perangkat dan tidak dikirim ke server.
+          </Text>
+          <Text style={styles.queueNote}>
+            Antrian lokal: {pendingSync} operasi. File media tidak dikirim; sync metadata menunggu endpoint server.
           </Text>
           <Pressable disabled={loading} onPress={() => void importMedia()} style={styles.primary}>
             <Text style={styles.buttonText}>{loading ? "Mengimpor…" : "Impor dari perangkat"}</Text>
@@ -217,6 +235,7 @@ const styles = StyleSheet.create({
   primary: { padding: 14, borderRadius: 11, backgroundColor: "#743cff", alignItems: "center" },
   buttonText: { color: "#fff", fontWeight: "700" },
   message: { color: "#9deaff", fontSize: 12, lineHeight: 18, marginTop: 10 },
+  queueNote: { color: "#ffd28a", fontSize: 11, lineHeight: 17, marginBottom: 12 },
   sectionTitle: { color: "#fff", fontSize: 14, fontWeight: "700", marginTop: 22, marginBottom: 8 },
   scroll: { paddingBottom: 24 },
   empty: { color: "#777792", fontSize: 13, paddingVertical: 10 },

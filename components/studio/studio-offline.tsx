@@ -10,6 +10,7 @@ import {
   View,
 } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { countOfflineQueue, enqueueOfflineOperation } from "@/lib/offline-sync";
 
 const DRAFTS_KEY = "studio.bangalimin.offline-drafts.v1";
 const MAX_DRAFTS = 30;
@@ -54,6 +55,7 @@ export default function StudioOffline({ visible, onClose }: Props) {
   const [body, setBody] = useState("");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [message, setMessage] = useState("");
+  const [pendingSync, setPendingSync] = useState(0);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -66,6 +68,9 @@ export default function StudioOffline({ visible, onClose }: Props) {
       .catch(() => {
         if (mounted) setMessage("Draft lokal belum dapat dibaca.");
       });
+    countOfflineQueue().then((count) => {
+      if (mounted) setPendingSync(count);
+    });
     return () => {
       mounted = false;
     };
@@ -112,6 +117,13 @@ export default function StudioOffline({ visible, onClose }: Props) {
         MAX_DRAFTS,
       );
       await persist(next);
+      await enqueueOfflineOperation("draft.upsert", {
+        draftId: id,
+        title: cleanTitle,
+        body: cleanBody,
+        updatedAt: now,
+      });
+      setPendingSync((count) => count + 1);
       setSelectedId(id);
       setMessage("Tersimpan di perangkat. Belum tersinkron ke server.");
     } catch {
@@ -129,6 +141,9 @@ export default function StudioOffline({ visible, onClose }: Props) {
         style: "destructive",
         onPress: () => {
           void persist(drafts.filter((item) => item.id !== draft.id)).then(() => {
+            void enqueueOfflineOperation("draft.delete", { draftId: draft.id }).then(
+              () => setPendingSync((count) => count + 1),
+            );
             if (selectedId === draft.id) newDraft();
             setMessage("Draft dihapus dari perangkat.");
           });
@@ -152,6 +167,9 @@ export default function StudioOffline({ visible, onClose }: Props) {
           </View>
           <Text style={styles.body}>
             Simpan draft teks langsung di perangkat saat server belum tersedia. Draft ini tidak otomatis menjadi data akun atau tersimpan ke server.
+          </Text>
+          <Text style={styles.queueNote}>
+            Antrian lokal: {pendingSync} operasi. Sinkronisasi akun menunggu endpoint server terautentikasi.
           </Text>
           <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.scroll}>
             <Text style={styles.label}>Judul draft</Text>
@@ -224,6 +242,7 @@ const styles = StyleSheet.create({
   close: { paddingVertical: 8, paddingHorizontal: 10, backgroundColor: "#303048", borderRadius: 9 },
   closeText: { color: "#d9d9ef", fontWeight: "700", fontSize: 12 },
   body: { color: "#babacd", fontSize: 13, lineHeight: 20, marginTop: 12, marginBottom: 10 },
+  queueNote: { color: "#ffd28a", fontSize: 11, lineHeight: 17, marginBottom: 4 },
   scroll: { paddingBottom: 24 },
   label: { color: "#eee", fontSize: 13, marginTop: 12, marginBottom: 7 },
   input: { color: "#fff", borderColor: "#44445c", borderWidth: 1, borderRadius: 12, padding: 13, backgroundColor: "#070719" },
