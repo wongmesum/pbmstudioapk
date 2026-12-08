@@ -15,6 +15,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { WebView, type WebViewMessageEvent } from "react-native-webview";
 import * as Crypto from "expo-crypto";
 import StudioSettings from "./studio-settings";
+import StudioOffline from "./studio-offline";
 import { buildStudioDownloadBridge } from "@/lib/studio-bridge";
 import {
   DEFAULT_STUDIO_URL,
@@ -40,6 +41,8 @@ export default function StudioShell() {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [settings, setSettings] = useState(false);
+  const [offline, setOffline] = useState(false);
+  const [online, setOnline] = useState<boolean | null>(null);
 
   const clearTimer = useCallback(() => {
     if (timer.current) {
@@ -95,6 +98,7 @@ export default function StudioShell() {
     setError("");
     setLoading(true);
     setCanGoBack(false);
+    setOnline(null);
     setKey((value) => value + 1);
   }
   async function configure(next: string) {
@@ -238,6 +242,13 @@ export default function StudioShell() {
         >
           <Text style={styles.settingText}>Atur</Text>
         </Pressable>
+        <Pressable
+          accessibilityLabel="Buka ruang offline"
+          onPress={() => setOffline(true)}
+          style={styles.offlineButton}
+        >
+          <Text style={styles.offlineButtonText}>Offline</Text>
+        </Pressable>
       </View>
       <View style={styles.content}>
         {ready && !error && (
@@ -274,6 +285,7 @@ export default function StudioShell() {
               if (!state.loading) {
                 clearTimer();
                 setLoading(false);
+                setOnline(true);
               }
             }}
             onLoadStart={(event) => {
@@ -298,16 +310,19 @@ export default function StudioShell() {
               clearTimer();
               setLoading(false);
             }}
-            onError={() =>
+            onError={() => {
+              setOnline(false);
               fail(
-                "Studio tidak dapat dibuka. Periksa internet dan ketersediaan server HTTPS.",
-              )
-            }
+                "Studio tidak dapat dibuka. Anda tetap dapat memakai Ruang offline untuk draft lokal.",
+              );
+            }}
             onHttpError={(event) => {
-              if (isStudioOrigin(event.nativeEvent.url, url))
+              if (isStudioOrigin(event.nativeEvent.url, url)) {
+                setOnline(false);
                 fail(
-                  `Server mengembalikan HTTP ${event.nativeEvent.statusCode}. Coba lagi atau periksa server.`,
+                  `Server mengembalikan HTTP ${event.nativeEvent.statusCode}. Ruang offline tetap tersedia untuk draft lokal.`,
                 );
+              }
             }}
             onRenderProcessGone={() =>
               fail(
@@ -339,6 +354,9 @@ export default function StudioShell() {
             >
               <Text style={styles.link}>Periksa alamat server</Text>
             </Pressable>
+            <Pressable onPress={() => setOffline(true)} style={styles.offlineAction}>
+              <Text style={styles.buttonText}>Buka ruang offline</Text>
+            </Pressable>
           </View>
         )}
       </View>
@@ -365,7 +383,11 @@ export default function StudioShell() {
           </Text>
         </Pressable>
         <Text style={styles.status}>
-          {error ? "Terputus" : loading ? "Menghubungkan…" : "HTTPS"}
+          {error || online === false
+            ? "Offline lokal"
+            : loading
+              ? "Menghubungkan…"
+              : "Online HTTPS"}
         </Text>
         <Pressable
           onPress={() => void external(url)}
@@ -382,6 +404,7 @@ export default function StudioShell() {
           onSave={configure}
         />
       )}
+      <StudioOffline visible={offline} onClose={() => setOffline(false)} />
     </SafeAreaView>
   );
 }
@@ -412,6 +435,13 @@ const styles = StyleSheet.create({
     backgroundColor: "#25253f",
   },
   settingText: { color: "#e7dfff", fontWeight: "600", fontSize: 13 },
+  offlineButton: {
+    paddingVertical: 10,
+    paddingHorizontal: 12,
+    borderRadius: 9,
+    backgroundColor: "#143b45",
+  },
+  offlineButtonText: { color: "#9deaff", fontWeight: "700", fontSize: 12 },
   content: { flex: 1 },
   webview: { flex: 1, backgroundColor: "#070719" },
   loading: {
@@ -454,6 +484,13 @@ const styles = StyleSheet.create({
   },
   buttonText: { color: "#fff", fontWeight: "700" },
   secondary: { padding: 16 },
+  offlineAction: {
+    marginTop: 4,
+    backgroundColor: "#143b45",
+    paddingHorizontal: 24,
+    paddingVertical: 14,
+    borderRadius: 12,
+  },
   link: { color: "#75e1ff", fontSize: 13 },
   notice: {
     padding: 12,
