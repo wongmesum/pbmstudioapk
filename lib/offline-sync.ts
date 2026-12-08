@@ -1,21 +1,16 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import {
+  compactOfflineQueue,
+  type SyncOperationKind,
+  type SyncOperationRecord,
+} from "./offline-sync-policy";
 
 const QUEUE_KEY = "studio.bangalimin.offline-sync-queue.v1";
 const MAX_QUEUE_ITEMS = 500;
 
-export type OfflineOperationType =
-  | "draft.upsert"
-  | "draft.delete"
-  | "media.register"
-  | "media.delete";
+export type OfflineOperationType = SyncOperationKind;
 
-export type OfflineOperation = {
-  operationId: string;
-  type: OfflineOperationType;
-  payload: Record<string, string | number | undefined>;
-  createdAt: string;
-  status: "pending";
-};
+export type OfflineOperation = SyncOperationRecord;
 
 function parseQueue(value: string | null): OfflineOperation[] {
   if (!value) return [];
@@ -58,9 +53,10 @@ export async function enqueueOfflineOperation(
     status: "pending",
   };
   const queue = await readOfflineQueue();
+  const compacted = compactOfflineQueue([...queue, operation]);
   await AsyncStorage.setItem(
     QUEUE_KEY,
-    JSON.stringify([...queue, operation].slice(-MAX_QUEUE_ITEMS)),
+    JSON.stringify(compacted.slice(-MAX_QUEUE_ITEMS)),
   );
   return operation;
 }
