@@ -22,6 +22,7 @@ type OfflineDraft = {
   title: string;
   body: string;
   updatedAt: string;
+  version?: number;
 };
 
 type Props = {
@@ -106,11 +107,15 @@ export default function StudioOffline({ visible, onClose }: Props) {
     try {
       const now = new Date().toISOString();
       const id = selectedId ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+      const baseVersion = selectedId
+        ? drafts.find((draft) => draft.id === selectedId)?.version ?? 0
+        : 0;
       const nextDraft: OfflineDraft = {
         id,
         title: cleanTitle,
         body: cleanBody,
         updatedAt: now,
+        version: baseVersion,
       };
       const next = [nextDraft, ...drafts.filter((draft) => draft.id !== id)].slice(
         0,
@@ -122,6 +127,7 @@ export default function StudioOffline({ visible, onClose }: Props) {
         title: cleanTitle,
         body: cleanBody,
         updatedAt: now,
+        baseVersion,
       });
       setPendingSync((count) => count + 1);
       setSelectedId(id);
@@ -141,7 +147,10 @@ export default function StudioOffline({ visible, onClose }: Props) {
         style: "destructive",
         onPress: () => {
           void persist(drafts.filter((item) => item.id !== draft.id)).then(() => {
-            void enqueueOfflineOperation("draft.delete", { draftId: draft.id }).then(
+              void enqueueOfflineOperation("draft.delete", {
+                draftId: draft.id,
+                baseVersion: draft.version ?? 0,
+              }).then(
               () => setPendingSync((count) => count + 1),
             );
             if (selectedId === draft.id) newDraft();

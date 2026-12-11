@@ -25,6 +25,7 @@ type LocalMedia = {
   size?: number;
   uri: string;
   importedAt: string;
+  version?: number;
 };
 
 type Props = {
@@ -134,6 +135,7 @@ export default function StudioMedia({ visible, onClose }: Props) {
         size: asset.size,
         uri: destination,
         importedAt: new Date().toISOString(),
+        version: 0,
       };
       await persist([item, ...media].slice(0, MAX_MEDIA_ITEMS));
       await enqueueOfflineOperation("media.register", {
@@ -142,6 +144,7 @@ export default function StudioMedia({ visible, onClose }: Props) {
         mimeType: item.mimeType,
         size: item.size,
         importedAt: item.importedAt,
+        baseVersion: item.version ?? 0,
       });
       setPendingSync((count) => count + 1);
       setMessage("Media disalin ke penyimpanan aplikasi dan siap digunakan offline.");
@@ -156,7 +159,10 @@ export default function StudioMedia({ visible, onClose }: Props) {
     try {
       await FileSystem.deleteAsync(item.uri, { idempotent: true });
       await persist(media.filter((entry) => entry.id !== item.id));
-      await enqueueOfflineOperation("media.delete", { mediaId: item.id });
+      await enqueueOfflineOperation("media.delete", {
+        mediaId: item.id,
+        baseVersion: item.version ?? 0,
+      });
       setPendingSync((count) => count + 1);
       setMessage("Media dihapus dari perangkat.");
     } catch {
