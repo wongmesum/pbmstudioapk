@@ -58,6 +58,7 @@
     "jose": "6.1.0",
     "mysql2": "^3.16.0",
     "nativewind": "^4.2.7",
+    "postgres": "^3.4.8",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-native": "0.88.1",

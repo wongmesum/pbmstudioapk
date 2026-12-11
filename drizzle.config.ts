@@ -7,8 +7,8 @@ if (!connectionString) {
 
 export default defineConfig({
   schema: "./drizzle/schema.ts",
-  out: "./drizzle",
-  dialect: "mysql",
+  out: "./drizzle/migrations-postgresql",
+  dialect: "postgresql",
   dbCredentials: {
     url: connectionString,
   },
