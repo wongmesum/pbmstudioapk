@@ -6,6 +6,7 @@ import {
 } from "./offline-sync-policy";
 
 const QUEUE_KEY = "studio.bangalimin.offline-sync-queue.v1";
+const DEVICE_KEY = "studio.bangalimin.offline-sync-device-id.v1";
 const MAX_QUEUE_ITEMS = 500;
 
 export type OfflineOperationType = SyncOperationKind;
@@ -39,6 +40,23 @@ export async function readOfflineQueue(): Promise<OfflineOperation[]> {
 
 export async function countOfflineQueue(): Promise<number> {
   return (await readOfflineQueue()).length;
+}
+
+export async function getOfflineDeviceId(): Promise<string> {
+  const existing = await AsyncStorage.getItem(DEVICE_KEY);
+  if (existing) return existing;
+  const deviceId = `android-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+  await AsyncStorage.setItem(DEVICE_KEY, deviceId);
+  return deviceId;
+}
+
+export async function acknowledgeOfflineOperations(operationIds: string[]): Promise<void> {
+  if (operationIds.length === 0) return;
+  const acknowledged = new Set(operationIds);
+  const remaining = (await readOfflineQueue()).filter(
+    (operation) => !acknowledged.has(operation.operationId),
+  );
+  await AsyncStorage.setItem(QUEUE_KEY, JSON.stringify(remaining.slice(-MAX_QUEUE_ITEMS)));
 }
 
 export async function enqueueOfflineOperation(

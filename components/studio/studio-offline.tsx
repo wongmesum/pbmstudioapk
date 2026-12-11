@@ -166,10 +166,10 @@ export default function StudioOffline({ visible, onClose }: Props) {
             </Pressable>
           </View>
           <Text style={styles.body}>
-            Simpan draft teks langsung di perangkat saat server belum tersedia. Draft ini tidak otomatis menjadi data akun atau tersimpan ke server.
+            Simpan draft teks langsung di perangkat saat server belum tersedia. Antrian akan dicoba otomatis saat session dan koneksi server tersedia.
           </Text>
           <Text style={styles.queueNote}>
-            Antrian lokal: {pendingSync} operasi. Sinkronisasi akun menunggu endpoint server terautentikasi.
+            Antrian lokal: {pendingSync} operasi. Operasi konflik tetap tersimpan untuk ditinjau.
           </Text>
           <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.scroll}>
             <Text style={styles.label}>Judul draft</Text>

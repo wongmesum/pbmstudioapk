@@ -185,10 +185,10 @@ export default function StudioMedia({ visible, onClose }: Props) {
             </Pressable>
           </View>
           <Text style={styles.body}>
-            Impor audio, video, atau gambar ke penyimpanan aplikasi. File ini tetap di perangkat dan tidak dikirim ke server.
+            Impor audio, video, atau gambar ke penyimpanan aplikasi. Upload berjalan otomatis saat session dan koneksi server tersedia.
           </Text>
           <Text style={styles.queueNote}>
-            Antrian lokal: {pendingSync} operasi. File media tidak dikirim; sync metadata menunggu endpoint server.
+            Antrian lokal: {pendingSync} operasi. File yang gagal di-upload tetap tersimpan di perangkat.
           </Text>
           <Pressable disabled={loading} onPress={() => void importMedia()} style={styles.primary}>
             <Text style={styles.buttonText}>{loading ? "Mengimpor…" : "Impor dari perangkat"}</Text>
