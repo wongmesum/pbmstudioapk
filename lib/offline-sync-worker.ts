@@ -7,6 +7,7 @@ import {
   type OfflineOperation,
 } from "./offline-sync";
 import { getApiBaseUrl } from "@/constants/oauth";
+import * as Auth from "./_core/auth";
 import type { createTRPCClient } from "./trpc";
 
 const MEDIA_KEY = "studio.bangalimin.offline-media.v1";
@@ -158,7 +159,10 @@ async function applyPulledMedia(media: RemoteMedia[]): Promise<void> {
     await FileSystem.makeDirectoryAsync(MEDIA_DIR, { intermediates: true });
     if (current) await FileSystem.deleteAsync(current.uri, { idempotent: true });
     const destination = `${MEDIA_DIR}${remote.entityId}-${safeName(remote.name)}`;
-    const download = await FileSystem.downloadAsync(storageUrl(remote.storageKey), destination);
+    const token = await Auth.getSessionToken();
+    const download = await FileSystem.downloadAsync(storageUrl(remote.storageKey), destination, {
+      headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+    });
     if (download.status < 200 || download.status >= 300) {
       throw new Error(`Media download failed (${download.status})`);
     }
