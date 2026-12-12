@@ -110,6 +110,8 @@ const config: ExpoConfig = {
     "expo-router",
     "expo-image",
     "expo-file-system",
+    "expo-secure-store",
+    "expo-status-bar",
     "expo-sharing",
     [
       "expo-audio",
